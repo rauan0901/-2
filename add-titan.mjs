@@ -1,0 +1,1 @@
+import fs from 'node:fs';const p='src/App.tsx';let s=fs.readFileSync(p,'utf8');s="import { lazy, Suspense } from 'react';\nconst TitanCompanion = lazy(() => import('./components/TitanCompanion'));\n"+s;s=s.replace('        </LabShell>','        </LabShell>\n        <Suspense fallback={null}><TitanCompanion/></Suspense>');fs.writeFileSync(p,s);

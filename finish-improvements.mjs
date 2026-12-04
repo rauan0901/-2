@@ -1,0 +1,5 @@
+import fs from 'node:fs';
+let p='src/pages/TestResults.tsx',s=fs.readFileSync(p,'utf8');s=s.replace('{/* Recommendations */}',`<ResultInsights data={fingerprint.fingerprintData as Record<string, unknown>} />
+        {fingerprint.ipError && <p role="status" className="network-notice">{fingerprint.ipError}</p>}
+        {/* Recommendations */}`);fs.writeFileSync(p,s);
+p='src/hooks/useAdvancedFingerprint.tsx';s=fs.readFileSync(p,'utf8');const labels={'Detecting browser and OS...':'Определяем браузер и ОС…','Collecting screen information...':'Считываем параметры экрана…','Fetching IP information...':'Проверяем внешний IP…','Testing canvas fingerprint...':'Проверяем Canvas…','Testing WebGL fingerprint...':'Проверяем WebGL…','Testing audio fingerprint...':'Проверяем аудио…','Detecting installed fonts...':'Определяем шрифты…','Checking battery status...':'Проверяем аккумулятор…','Calculating scores...':'Рассчитываем учебные оценки…','Complete!':'Готово'};for(const [a,b] of Object.entries(labels))s=s.split(a).join(b);fs.writeFileSync(p,s);

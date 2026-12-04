@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+let p='src/hooks/useAdvancedFingerprint.tsx',s=fs.readFileSync(p,'utf8');
+s=s.replace(/useState<Record<\s*string,\s*unknown\s*> \| null>/,'useState<BrowserDetails | null>').replace('useState<Record<string, unknown> | null>','useState<ScreenDetails | null>');
+s=s.replace('interface IPInfo {',`interface BrowserDetails {userAgent:string;appName:string;appVersion:string;platform:string;language:string;languages:readonly string[];cookiesEnabled:boolean;doNotTrack:string|null;hardwareConcurrency:number;maxTouchPoints:number;vendor:string;online:boolean;pdfViewerEnabled?:boolean;}
+interface ScreenDetails {width:number;height:number;availWidth:number;availHeight:number;colorDepth:number;pixelDepth:number;devicePixelRatio:number;windowWidth:number;windowHeight:number;orientation:string;}
+interface IPInfo {`);
+s=s.replace('fetch("https://ipapi.co/json/")','fetch("https://ipapi.co/json/", {signal: AbortSignal.timeout(6000)})').replace('const data = await response.json();','const data = await response.json();\n      if(data.error || typeof data.ip !== "string") throw new Error("Empty IP response");').replace('console.error("Error fetching IP info:", error);','// Local checks remain available when the service is offline.').replace('setIpError("Failed to fetch IP information")','setIpError("Сервис IP недоступен или не ответил за 6 секунд. Локальные проверки выполнены. Повторите тест позже.")');
+s=s.replaceAll(' as unknown,',',').replaceAll('} as Record<string, unknown>);','});');
+s=s.replace('  // Run all tests','  const [readyToScore, setReadyToScore] = useState(false);\n  useEffect(() => { if (readyToScore) calculateScores(); }, [readyToScore]);\n\n  // Run all tests').replace('      calculateScores();','      setReadyToScore(true);');
+s=s.replace(/await new Promise\(\(resolve\) => setTimeout\(resolve, (200|500)\)\);/g,'');
+fs.writeFileSync(p,s);
+p='src/components/InfoRow.tsx';s=fs.readFileSync(p,'utf8').replace('tooltip: string;','tooltip?: string;').replace('<InfoTooltip content={tooltip} />','{tooltip && <InfoTooltip content={tooltip} />}').replace("{value || 'Not available'}","{value ?? 'Недоступно'}");fs.writeFileSync(p,s);
+p='src/utils/fingerprinting.ts';s=fs.readFileSync(p,'utf8').replace('export function calculateUniquenessScore(',`export interface ScoreSignals {canvas?:{hash:string}|null;webgl?:{hash:string}|null;audio?:{hash:string}|null;fonts?:string[];plugins?:unknown[];screen?:{width:number;height:number}|null;timezone?:{offset:number};adBlocker?:boolean;doNotTrack?:string;localIPs?:string[];cookiesEnabled?:boolean;privateMode?:boolean;geolocation?:{blocked:boolean};}
+export function calculateUniquenessScore(`).replace('fingerprintData: Record<string, unknown>,','fingerprintData: ScoreSignals,').replace('calculatePrivacyScore(data: Record<string, unknown>)','calculatePrivacyScore(data: ScoreSignals)');fs.writeFileSync(p,s);
