@@ -1,458 +1,107 @@
-# Browser Fingerprint Test
+# TRACE — цифровой отпечаток
 
-<div align="center">
+Тема №8: «Цифровой отпечаток: что сайт узнаёт без спроса».
+Учебный сайт показывает технические параметры браузера и сравнивает замеры после изменения настроек. Реальная уникальность устройства и защищённость не измеряются.
 
-![Browser Fingerprint Test](https://img.shields.io/badge/Privacy-First-green)
-![Client Side](https://img.shields.io/badge/Client%20Side-100%25-blue)
-![No Tracking](https://img.shields.io/badge/Tracking-None-red)
+## Запуск в VS Code
 
-A comprehensive, privacy-focused browser fingerprinting test tool inspired by [EFF's Cover Your Tracks](https://coveryourtracks.eff.org/), [BrowserScan.net](https://www.browserscan.net/), and [BrowserLeaks.com](https://browserleaks.com/).
+Установите Node.js с npm, откройте эту папку в VS Code, затем выберите «Терминал → Создать терминал».
+В PowerShell выполните:
 
-</div>
-
----
-
-## 🎯 Overview
-
-**Browser Fingerprint Test** is a modern, comprehensive web application that reveals the identifiable information your browser shares with websites. Unlike simple fingerprinting tools, this provides in-depth analysis with scoring, recommendations, and multiple testing modes.
-
-### What Makes This Different?
-
-- 🎨 **Modern UI/UX** - Beautiful, responsive interface with dark mode support
-- 📊 **Uniqueness Score** - See how unique your browser fingerprint is (0-100)
-- 🛡️ **Privacy Score** - Get rated on your privacy protection level
-- 🔍 **15+ Advanced Tests** - Canvas, WebGL, Audio, Fonts, WebRTC, and more
-- 💡 **Smart Recommendations** - Get personalized privacy improvement suggestions
-- 📱 **Fully Responsive** - Works on desktop, tablet, and mobile
-- 🌙 **Dark Mode** - Easy on the eyes
-- 💯 **100% Client-Side** - All tests run in your browser, zero data collection
-
----
-
-## ✨ Features
-
-### Advanced Fingerprinting Tests
-
-#### 🎨 Canvas Fingerprinting
-- Detects unique graphics rendering characteristics
-- Generates visual hash of canvas output
-- Shows how hardware/drivers affect rendering
-
-#### 🖥️ WebGL Fingerprinting
-- Identifies GPU vendor and renderer
-- Lists WebGL extensions
-- Reveals graphics capabilities and limits
-
-#### 🔊 Audio Context Fingerprinting
-- Tests audio processing uniqueness
-- Generates audio fingerprint hash
-- Detects audio API differences
-
-#### 🔤 Font Detection
-- Scans for 40+ common fonts using canvas
-- Identifies system-specific fonts
-- Shows which fonts make you unique
-
-#### 🌐 WebRTC Leak Detection
-- Tests for local IP address leaks
-- Checks if VPN is properly hiding IPs
-- Identifies WebRTC vulnerabilities
-
-#### 📡 Network & Connection
-- IP address and geolocation lookup
-- ISP information
-- Connection speed and type detection
-
-### Comprehensive Analysis
-
-#### 📊 Uniqueness Score (0-100)
-Calculates how unique your browser is based on:
-- Canvas fingerprint uniqueness
-- WebGL configuration
-- Audio processing signature
-- Installed fonts
-- Screen resolution
-- Timezone and language settings
-
-**Score Interpretation:**
-- 0-35: Low uniqueness (common fingerprint)
-- 35-60: Medium uniqueness
-- 60-80: High uniqueness (easily trackable)
-- 80-100: Very high uniqueness (highly identifiable)
-
-#### 🛡️ Privacy Protection Score (0-100)
-Rates your privacy protections based on:
-- Ad blocker detection
-- Do Not Track status
-- WebRTC leak protection
-- Private/Incognito mode
-- Canvas fingerprinting blocking
-- Cookie settings
-
-**Protection Level:**
-- 0-25: Poor protection
-- 25-50: Fair protection
-- 50-75: Good protection
-- 75-100: Excellent protection
-
-### Detailed Information Collected
-
-#### Browser & System
-- Browser name, version, and engine
-- Operating system and version
-- CPU architecture
-- Platform information
-- User agent string
-
-#### Hardware Details
-- Screen resolution and available space
-- Color depth and pixel ratio
-- Device pixel ratio
-- Hardware concurrency (CPU cores)
-- Device memory (if available)
-- Touch support and max touch points
-
-#### Media & Devices
-- Audio input/output devices
-- Video input devices
-- Media device enumeration
-- Permissions status
-
-#### Privacy & Security
-- Battery status (if available)
-- Cookies enabled/disabled
-- Local/Session storage availability
-- Do Not Track setting
-- Ad blocker detection
-- Private browsing mode detection
-- Geolocation permissions
-
-#### Features & Capabilities
-- WebGL support and version
-- Canvas API support
-- Audio API support
-- Touch support
-- PDF viewer status
-- Installed browser plugins
-
-### User Interface
-
-#### 🏠 Landing Page
-- Overview of browser fingerprinting
-- Feature highlights
-- Privacy guarantees
-- Quick test start
-
-#### 🧪 Test Results Page
-- Interactive loading progress
-- Real-time test execution
-- Comprehensive score displays with circular progress
-- Four detailed tabs:
-  - **Fingerprints**: Canvas, WebGL, Audio, Fonts
-  - **Browser & OS**: Browser info, OS details, IP & location
-  - **Hardware**: Screen, media devices, battery, plugins
-  - **Privacy & Security**: Privacy features, WebRTC leaks, storage, connection
-
-#### 📋 Classic Mode
-- Legacy detailed view
-- Expandable sections
-- All information in accordion format
-- Suitable for technical users
-
-### Export & Share
-
-- 📥 **Export Results** - Download fingerprint data as JSON
-- 🔗 **Share Results** - Share your scores (no personal data shared)
-- 🔄 **Retest** - Easy one-click retest functionality
-
----
-
-## 🚀 Technologies Used
-
-- **React 18** - Modern React with hooks
-- **TypeScript** - Type-safe code
-- **Vite** - Lightning-fast build tool
-- **Tailwind CSS** - Utility-first styling
-- **shadcn/ui** - Beautiful, accessible components
-- **Radix UI** - Unstyled, accessible component primitives
-- **React Router** - Client-side routing
-- **Lucide Icons** - Consistent, beautiful icons
-- **WebRTC API** - Local IP detection
-- **Canvas API** - Graphics fingerprinting
-- **WebGL API** - GPU fingerprinting
-- **Web Audio API** - Audio fingerprinting
-- **Battery API** - Battery status
-- **MediaDevices API** - Device enumeration
-
----
-
-## 🤖 Automated Maintenance
-
-### Browserslist Auto-Updates
-
-This project includes **fully automated** browserslist database updates to ensure accurate browser compatibility data:
-
-- ✅ **Auto-updates on every build** - No more "caniuse-lite is X months old" warnings
-- ✅ **Post-install updates** - Automatically checks after `npm install`
-- ✅ **Weekly GitHub Actions** - Creates PRs for updates every Monday
-- ✅ **Vercel-ready** - Updates automatically on every deployment
-- ✅ **Zero configuration** - Works out of the box
-
-**Manual commands:**
-```bash
-npm run update-browserslist        # Check and update if needed
-npm run update-browserslist:force  # Force update
+```powershell
+npm.cmd ci
+npm.cmd run dev
 ```
 
-📚 **Full documentation:** See [BROWSERSLIST_AUTOMATION.md](BROWSERSLIST_AUTOMATION.md) and [.github/AUTOMATION_README.md](.github/AUTOMATION_README.md)
+Откройте адрес из терминала: обычно http://127.0.0.1:8080/ . Терминал должен оставаться запущенным. Для остановки нажмите Ctrl+C.
+Если порт 8080 занят, выполните `npm.cmd run dev -- --port 8081` и откройте напечатанный адрес.
+Для этой версии index.html нельзя открывать двойным щелчком: она использует React + Vite.
+Команда npm.cmd обходит ошибку PowerShell о запрете запуска npm.ps1 без изменения политики безопасности системы.
 
----
+Проверка production-сборки:
 
-## 🛠️ Getting Started
-
-### Prerequisites
-
-- **Node.js** (v18 or higher)
-- **npm**, **yarn**, **pnpm**, or **bun**
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/DebdootManna/browser-whisperer-reveal.git
-
-# Navigate to project directory
-cd browser-whisperer-reveal
-
-# Install dependencies
-npm install
-# or
-yarn install
-# or
-pnpm install
-# or
-bun install
+```powershell
+npm.cmd run build
+npm.cmd run preview
 ```
 
-### Development
-
-```bash
-# Start development server
-npm run dev
-
-# The app will be available at http://localhost:5173
-```
-
-### Build for Production
-
-```bash
-# Create production build
-npm run build
-
-# Preview production build
-npm run preview
-```
-
----
-
-## 📁 Project Structure
-
-```
-browser-whisperer-reveal/
-├── .github/
-│   ├── workflows/
-│   │   └── update-browserslist.yml  # Automated updates
-│   ├── dependabot.yml               # Dependency automation
-│   └── AUTOMATION_README.md         # Automation quick reference
-├── src/
-│   ├── components/          # React components
-│   │   ├── ui/             # shadcn/ui components
-│   │   ├── FingerprintCard.tsx
-│   │   ├── InfoRow.tsx
-│   │   └── InfoTooltip.tsx
-│   ├── hooks/              # Custom React hooks
-│   │   ├── useDeviceFingerprint.tsx
-│   │   └── useAdvancedFingerprint.tsx
-│   ├── pages/              # Page components
-│   │   ├── Home.tsx        # Landing page
-│   │   ├── TestResults.tsx # Test results page
-│   │   ├── Index.tsx       # Classic mode
-│   │   └── NotFound.tsx
-│   ├── utils/              # Utility functions
-│   │   └── fingerprinting.ts
-│   ├── lib/                # Library code
-│   ├── App.tsx             # Main app component
-│   └── main.tsx            # Entry point
-├── scripts/
-│   └── update-browserslist.js       # Smart update script
-├── public/                 # Static assets
-├── vercel.json             # Vercel configuration
-├── BROWSERSLIST_AUTOMATION.md       # Detailed automation docs
-└── package.json
-```
-
----
-
-## 🔒 Privacy & Security
-
-### Our Commitment
-
-✅ **100% Client-Side** - All tests run in your browser. Nothing is sent to our servers.
-
-✅ **Zero Data Collection** - We don't store, log, or transmit any of your fingerprint data.
-
-✅ **No Tracking** - No analytics, no cookies, no third-party trackers.
-
-✅ **Open Source** - Code is transparent and available for review.
-
-✅ **No Account Required** - Use the tool anonymously, no sign-up needed.
-
-### What Data Leaves Your Browser?
-
-Only two types of requests are made:
-
-1. **IP Geolocation** (Optional) - A single request to `ipapi.co` to show your public IP and location. This is a standard service that websites use. You can block this if desired.
-
-2. **Ad Blocker Detection** (Optional) - Attempts to load a known ad URL to detect ad blockers. This request is typically blocked by ad blockers themselves.
-
-**No fingerprint data is ever transmitted.**
-
----
-
-## 🎓 Educational Purpose
-
-This tool is designed to educate users about:
-
-- How browser fingerprinting works
-- What information browsers expose
-- Privacy implications of fingerprinting
-- How to protect against tracking
-- Effectiveness of privacy tools
-
-### Learn More About Privacy
-
-- [EFF - Cover Your Tracks](https://coveryourtracks.eff.org/)
-- [EFF - Privacy Issues](https://www.eff.org/issues/privacy)
-- [Tor Browser](https://www.torproject.org/)
-- [Privacy Badger](https://privacybadger.org/)
-- [uBlock Origin](https://ublockorigin.com/)
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Here's how you can help:
-
-1. **Report Bugs** - Open an issue describing the bug
-2. **Suggest Features** - Share ideas for new tests or improvements
-3. **Submit PRs** - Fix bugs or add new features
-4. **Improve Documentation** - Help make the docs better
-5. **Spread the Word** - Share the tool with others
-
-### Development Guidelines
-
-- Follow the existing code style
-- Write meaningful commit messages
-- Test your changes thoroughly
-- Update documentation as needed
-
----
-
-## 📊 Comparison with Other Tools
-
-| Feature | Browser Fingerprint Test | EFF Cover Your Tracks | BrowserLeaks |
-|---------|-------------------------|----------------------|--------------|
-| Canvas Fingerprinting | ✅ | ✅ | ✅ |
-| WebGL Fingerprinting | ✅ | ✅ | ✅ |
-| Audio Fingerprinting | ✅ | ✅ | ✅ |
-| Font Detection | ✅ | ✅ | ✅ |
-| WebRTC Leak Test | ✅ | ❌ | ✅ |
-| Uniqueness Score | ✅ | ✅ | ❌ |
-| Privacy Score | ✅ | ❌ | ❌ |
-| Modern UI | ✅ | ❌ | ❌ |
-| Dark Mode | ✅ | ❌ | ❌ |
-| Export Results | ✅ | ❌ | ❌ |
-| Mobile Friendly | ✅ | ⚠️ | ⚠️ |
-| Open Source | ✅ | ✅ | ❌ |
-
----
-
-## 🐛 Known Issues
-
-- Battery API is deprecated in most browsers for privacy reasons
-- Some browsers block WebRTC IP detection by default
-- Font detection may not work in all browsers
-- Private mode detection is not 100% accurate
-
----
-
-## 🗺️ Roadmap
-
-- [ ] Add more fingerprinting tests (CSS, JavaScript capabilities)
-- [ ] Implement historical comparison (track changes over time)
-- [ ] Add browser extension for continuous monitoring
-- [ ] Support for testing with different user agents
-- [ ] Database of common fingerprints for comparison
-- [ ] Multi-language support
-- [ ] PDF report generation
-- [ ] Browser hardening checklist
-- [ ] Automated privacy score improvement suggestions
-
----
-
-## 📝 License
-
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 👨‍💻 Author
-
-**Debdoot Manna**
-
-- GitHub: [@DebdootManna](https://github.com/DebdootManna)
-- Project: [browser-whisperer-reveal](https://github.com/DebdootManna/browser-whisperer-reveal)
-
----
-
-## 🙏 Acknowledgments
-
-Inspired by and thanks to:
-
-- [Electronic Frontier Foundation (EFF)](https://www.eff.org/) - For Cover Your Tracks
-- [BrowserScan.net](https://www.browserscan.net/) - For comprehensive testing ideas
-- [BrowserLeaks.com](https://browserleaks.com/) - For detailed leak tests
-- [FingerprintJS](https://github.com/fingerprintjs/fingerprintjs) - For fingerprinting techniques
-- [shadcn/ui](https://ui.shadcn.com/) - For beautiful UI components
-
----
-
-## ⚠️ Disclaimer
-
-This tool is for **educational purposes** to help users understand digital fingerprinting and improve their privacy. It should not be used for:
-
-- Tracking users without consent
-- Bypassing privacy protections
-- Any malicious or unethical purposes
-
-**Always respect user privacy and comply with applicable laws and regulations.**
-
----
-
-## 📞 Support
-
-If you encounter any issues or have questions:
-
-1. Check the [Issues](https://github.com/DebdootManna/browser-whisperer-reveal/issues) page
-2. Open a new issue with details
-3. Star ⭐ the project if you find it useful!
-
----
-
-<div align="center">
-
-Made with ❤️ for privacy and education
-
-**[⬆ Back to Top](#browser-fingerprint-test)**
-
-</div>
+## Мало папок
+
+Все исходники лежат в единственной папке `src`:
+
+| Файл | За что отвечает |
+| --- | --- |
+| `main.jsx` | Подключает React, App и CSS к элементу root |
+| `App.jsx` | Меню, маршруты по #, главная, сигналы, поиск и описание |
+| `Lab.jsx` | Форма, результаты, сравнение, JSON, печать и состояния запроса IP |
+| `checks.js` | Локальные проверки, проверка сохранённого замера и ограниченный fetch |
+| `Scene.jsx` | Сцены Three.js, камеры, свет и управление персонажем |
+| `titan.js` | Объёмные детали модели титана |
+| `style.css` | Оформление, адаптация к экрану и печать |
+
+В корне находятся `index.html`, `package.json`, `package-lock.json`, `vite.config.js`, `netlify.toml`, этот README, лицензия Three.js и `.gitignore`.
+Скрытая `.git` содержит историю коммитов. После установки npm автоматически создаёт `node_modules`, после сборки появляется `dist`. Эти две служебные папки не включены в архив исходников.
+
+## Соответствие критериям
+
+| Критерий | Где выполнен |
+| --- | --- |
+| React + Vite | Зависимости в package.json, запуск через main.jsx, vite.config.js |
+| Не менее трёх компонентов с props | Header получает route; SignalCard — topic и compact; ResultGroup — title и rows; Comparison — result и baseline; Scene — kind и controls |
+| useState для данных | Lab: result, baseline, name, consent, loading, error; Signals: query; IpPanel: state |
+| Список через map с key | Карточки topic.id, ссылки item.path, строки результатов label, таблица сравнения key |
+| Управляемая форма и проверка | name связан с value/onChange, consent — с checked/onChange; название 2–40 символов после trim, обязательное согласие |
+| fetch и loading/error/empty | IpPanel: idle/loading/success/error/empty; checks.js: fetchIp |
+| Конфигурация публикации | netlify.toml: сборка npm run build, каталог dist; vite.config.js: base './' подходит и для подпапки GitHub Pages |
+| Пять осмысленных коммитов | Включённая история .git: каркас, компоненты, лаборатория, 3D, документация и настройки защиты |
+| README с темой, запуском и назначением | Этот документ |
+| Запрет брендов и секретов | В интерфейсе нет брендов банков и госуслуг; ключи и пароли не нужны и не хранятся |
+| Защита работы | Ниже есть сценарий показа и простое объяснение кода |
+
+**Публикация пока не выполнена. Ссылка на опубликованный сайт отсутствует.**
+Пользователь ранее попросил не выкладывать проект. Поэтому требование публикации на GitHub Pages или Netlify и ссылки в README остаётся незакрытым. Готовая конфигурация не заменяет реальную публикацию.
+
+При последующей публикации на Netlify подключите репозиторий с этой папкой в корне: настройки сборки уже находятся в netlify.toml. После успешного размещения добавьте фактическую ссылку в этот раздел.
+
+## Что проверяет лаборатория
+
+Canvas — подпись результата рисования; WebGL — сведения графического окружения; аудио — подпись офлайн-вычисления; шрифты — приблизительная оценка доступности по ширине текста. Также выводятся экран, язык, платформа, часовой пояс и количество потоков CPU.
+
+Условный балл складывается из доступности сигналов: базовые параметры 10, Canvas 25, WebGL 25, аудио 20 и шрифты 20. Это демонстрационная шкала, не статистическая оценка уникальности и не оценка безопасности.
+
+Основной тест не использует сеть. IP проверяется только отдельной кнопкой и не включается в локальный JSON-отчёт или сохранённый замер сравнения.
+
+## Работа с данными и защита
+
+- Результаты выводятся средствами React, без dangerouslySetInnerHTML. Введённый текст не вставляется как исполняемый HTML.
+- Для сравнения сохраняются только 12 ограниченных строк в sessionStorage текущей вкладки. Перед чтением проверяются структура, типы и длина. Это не localStorage и не база данных.
+- fetch разрешает только фиксированный HTTPS-адрес ipapi.co, без cookies, referrer и перенаправлений. Лимиты: 6 секунд и 16 КиБ; поля проверяются. При уходе со страницы запрос отменяется.
+- IP-сервис видит адрес соединения после нажатия кнопки. Город по IP приблизительный. Доступность внешнего сервиса и ограничения его запросов не гарантируются.
+- Нет запросов камеры, микрофона, GPS, WebRTC или STUN. Аудиотест не записывает звук и не воспроизводит его.
+- CSP, запрет встраивания в iframe и другие заголовки настроены для Vite и Netlify. CSP также добавляется в production-HTML; защита заголовками зависит от хостинга.
+- Секретов и учётных записей нет. Серверной базы и серверной авторизации нет. Это учебный клиентский проект, не гарантия абсолютной защищённости.
+- 3D-сцены освобождают ресурсы и обработчики при размонтировании. При отсутствии WebGL показано сообщение; лаборатория остаётся доступна.
+
+## Проверки этой версии
+
+- Production-сборка Vite проходит.
+- В Chrome проверены главная и 3D, переход в лабораторию, проверка названия и согласия, получение локальных результатов, сохранение замера, таблица сравнения и пустой поиск.
+- Проверены перетаскивание титана мышью и управление с клавиатуры.
+- Шесть автоматических проверок: структура сравнения, успешный ответ IP, пустой ответ, ошибки и лимиты ответа, отмена запроса, геометрия модели. IP-ответы в этих проверках подставлены локально; реальный сервис не опрашивался.
+- Отдельный аудит production-зависимостей npm audit --omit=dev: известных уязвимостей на момент проверки 04.12.2026 не найдено. Это не полный аудит приложения.
+
+## Как показать на защите
+
+1. Открыть главную и объяснить тему цифрового отпечатка.
+2. Перейти в «Сигналы», показать поиск и пустой результат.
+3. В лаборатории нажать проверку без согласия и с пустым названием: показать ошибки формы.
+4. Ввести название, отметить согласие и получить результат.
+5. Сохранить исходный замер, изменить настройки браузера и повторить тест; открыть сравнение.
+6. Показать скачивание JSON, печать и управление 3D-титаном.
+7. Для сетевого запроса объяснить, что внешний сервис увидит IP, затем по желанию нажать отдельную кнопку.
+8. В VS Code показать components/props в App.jsx, useState и форму в Lab.jsx, map с key и fetch в checks.js.
+9. В терминале выполнить `git log --oneline` и показать историю реальных этапов разработки.
+
+Короткое объяснение: «React собирает интерфейс из компонентов. Props передают данные в компонент, useState хранит изменяемые значения. Когда состояние меняется, React обновляет отображение. Vite запускает проект и собирает готовый сайт. CSS задаёт оформление. Three.js рисует настоящие объёмные сцены».
+
+Three.js распространяется по лицензии MIT; её текст находится в THREE-LICENSE.txt. Коммиты этапов подготовки выполнены Codex, это видно в истории Git.
